@@ -1,0 +1,158 @@
+/* Chỉ quét các thư mục mã nguồn của web */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+@import "tw-animate-css";
+
+/* Giao diện tối bật khi <html> có class "dark" (next-themes tự thêm) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cream: #fbf6ee;
+  --cream-2: #f4eadb;
+  --caramel: #b8743a;
+  --caramel-dark: #8a5326;
+  --cocoa: #3b2a20;
+  --muted-text: #7a685b;
+  /* Xanh trời: màu phụ đi cùng chủ đề "Mây" */
+  --sky: #4f9bd3;
+  --sky-soft: #e6f2fb;
+  --sky-deep: #2c6a99;
+
+  /* Token shadcn/ui */
+  --background: var(--cream);
+  --foreground: var(--cocoa);
+  --card: #ffffff;
+  --card-foreground: var(--cocoa);
+  --primary: var(--caramel);
+  --primary-foreground: #ffffff;
+  --secondary: var(--cream-2);
+  --secondary-foreground: var(--cocoa);
+  --muted: var(--cream-2);
+  --muted-foreground: var(--muted-text);
+  --accent: var(--sky-soft);
+  --accent-foreground: var(--sky-deep);
+  --destructive: #b3261e;
+  --border: var(--cream-2);
+  --input: var(--cream-2);
+  --ring: var(--caramel);
+  /* Màu chữ nhấn (giá tiền, link khi rê chuột) */
+  --brand: var(--caramel-dark);
+}
+
+/* Giao diện tối: chỉ đổi các token chung; màu thương hiệu (caramel, cocoa, sky...) giữ nguyên */
+.dark {
+  color-scheme: dark;
+  --background: #1a120d;
+  --foreground: #f4eadb;
+  --card: #261b14;
+  --card-foreground: #f4eadb;
+  --primary-foreground: #ffffff;
+  --secondary: #2f231a;
+  --secondary-foreground: #f4eadb;
+  --muted: #2f231a;
+  --muted-foreground: #b9a594;
+  --accent: #1c2a3b;
+  --accent-foreground: #9ccbef;
+  --destructive: #f2867e;
+  --border: #3a2b21;
+  --input: #47362a;
+  --ring: #d39257;
+  --brand: #e6a96f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-caramel: var(--caramel);
+  --color-caramel-dark: var(--caramel-dark);
+  --color-cocoa: var(--cocoa);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-deep: var(--sky-deep);
+  --color-brand: var(--brand);
+
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    /* Ẩn thanh cuộn gốc (có nền) của trình duyệt; thanh cuộn nổi được vẽ bởi components/page-scrollbar.tsx */
+    scrollbar-width: none;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+    line-height: 1.2;
+  }
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Khung cuộn bên trong (giỏ hàng...) dùng thanh mảnh màu caramel; để trong layer base để class tiện ích (như ẩn thanh cuộn của kệ menu) ghi đè được */
+@layer base {
+  *:not(html) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--caramel) 60%, transparent) transparent;
+  }
+}
+
+/* Radix tự thêm margin-right cho body khi khoá cuộn; trang không có thanh cuộn gốc nên không cần bù */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
+@utility container-page {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+}
+
+@utility eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-foreground);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
