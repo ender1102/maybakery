@@ -181,7 +181,7 @@ export function MenuSection() {
               <ul className="flex gap-6">
                 {items.map((item) => (
                   <li key={`${active}-${item.slug}`} data-reveal className="grid w-[78vw] max-w-[300px] flex-none snap-start scroll-ml-2 sm:w-[264px]">
-                    <MenuCard item={item} />
+                    <MenuCard item={item} sizes="(max-width: 640px) min(78vw, 300px), 264px" />
                   </li>
                 ))}
               </ul>
@@ -219,7 +219,7 @@ export function MenuSection() {
 
         {/* Chấm trang */}
         {edge.pages > 1 && (
-          <div className="mt-1 flex justify-center gap-2">
+          <div className="mt-1 flex justify-center gap-1">
             {Array.from({ length: edge.pages }, (_, i) => (
               <button
                 key={i}
@@ -227,7 +227,7 @@ export function MenuSection() {
                 onClick={() => goTo(i)}
                 aria-label={fmt(dict.menu.page, { n: i + 1 })}
                 aria-current={i === edge.page ? "true" : undefined}
-                className="grid h-6 cursor-pointer place-items-center px-0.5"
+                className="grid h-6 min-w-6 cursor-pointer place-items-center"
               >
                 <span className={cn("block h-2 rounded-full transition-all duration-300", i === edge.page ? "w-7 bg-primary" : "w-2 bg-foreground/20 hover:bg-foreground/40")} />
               </button>

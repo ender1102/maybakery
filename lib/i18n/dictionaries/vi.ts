@@ -34,7 +34,7 @@ export const vi = {
     menuTitle: "Menu điều hướng",
     menuDesc: "Các mục chính của trang",
     homeAria: "Tiệm Bánh Mây - Trang chủ",
-    switchLanguage: "Chuyển sang tiếng Anh",
+    switchLanguage: "EN, chuyển sang tiếng Anh",
     themeLight: "Chuyển sang giao diện sáng",
     themeDark: "Chuyển sang giao diện tối",
   },

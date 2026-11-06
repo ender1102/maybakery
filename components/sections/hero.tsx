@@ -52,7 +52,8 @@ export function Hero() {
 
           // --- Hiệu ứng mở đầu khi vào trang (không phụ thuộc thanh cuộn) ---
           gsap.from(title.words, { yPercent: 60, opacity: 0, rotate: 4, stagger: 0.06, duration: 0.9, ease: "back.out(1.7)" });
-          gsap.from(q("[data-cake-in]"), { y: -50, scale: 0.85, opacity: 0, duration: 1.2, delay: 0.15, ease: "elastic.out(1, 0.75)" });
+          // Không làm mờ bánh từ trong suốt: bánh là hình lớn nhất màn hình đầu (LCP), phải hiện ngay
+          gsap.from(q("[data-cake-in]"), { y: -50, scale: 0.85, duration: 1.2, delay: 0.15, ease: "elastic.out(1, 0.75)" });
           gsap.from(q("[data-intro]"), { y: 24, opacity: 0, duration: 0.7, stagger: 0.1, delay: 0.45, ease: "power2.out" });
           q("[data-drift]").forEach((el, i) => {
             gsap.to(el, { x: i % 2 ? 36 : -36, duration: 7 + i * 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
@@ -186,7 +187,7 @@ export function Hero() {
                     height={903}
                     priority
                     fetchPriority="high"
-                    sizes="(max-width: 768px) 60vw, 420px"
+                    sizes="(max-width: 768px) min(60vw, 40svh), 420px"
                     className="absolute inset-0 size-full object-contain drop-shadow-[0_24px_30px_rgba(60,30,10,0.28)] backface-hidden"
                   />
                   <Image
@@ -195,7 +196,7 @@ export function Hero() {
                     width={876}
                     height={724}
                     loading="eager"
-                    sizes="(max-width: 768px) 60vw, 420px"
+                    sizes="(max-width: 768px) min(60vw, 40svh), 420px"
                     className="absolute inset-0 size-full rotate-y-180 object-contain drop-shadow-[0_24px_30px_rgba(60,30,10,0.28)] backface-hidden"
                   />
                 </div>

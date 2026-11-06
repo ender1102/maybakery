@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { MAX_QTY } from "@/lib/data";
 import { fmt } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries/vi";
@@ -15,33 +15,36 @@ export function tomorrowISO() {
 // Số di động Việt Nam: 0 hoặc +84, sau đó đầu số 3/5/7/8/9 và 8 chữ số
 const VN_PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 
-/** Tạo schema với thông báo lỗi theo ngôn ngữ đang chọn */
+/** Tạo schema với thông báo lỗi theo ngôn ngữ đang chọn.
+ *  Dùng bản "zod/mini" (nhẹ hơn nhiều so với "zod" đầy đủ) để giảm JavaScript tải ở trang chủ. */
 export function createOrderSchema(m: Dictionary["validation"]) {
   return z.object({
-    name: z.string().trim().min(2, m.nameMin).max(60, m.nameMax),
+    name: z.string().check(z.trim(), z.minLength(2, m.nameMin), z.maxLength(60, m.nameMax)),
     phone: z
-      .string()
-      .trim()
-      .min(1, m.phoneRequired)
-      .transform((v) => v.replace(/[\s.-]/g, ""))
-      .refine((v) => VN_PHONE.test(v), m.phoneInvalid),
-    date: z
-      .string()
-      .min(1, m.dateRequired)
-      .refine((v) => v >= tomorrowISO(), m.dateMin),
+      .pipe(
+        z.string().check(z.trim(), z.minLength(1, m.phoneRequired)),
+        z.transform((v: string) => v.replace(/[\s.-]/g, ""))
+      )
+      .check(z.refine((v) => VN_PHONE.test(v), m.phoneInvalid)),
+    date: z.string().check(
+      z.minLength(1, m.dateRequired),
+      z.refine((v) => v >= tomorrowISO(), m.dateMin)
+    ),
     items: z
       .array(
         z.object({
           slug: z.string(),
           qty: z
             .number({ error: m.qtyNumber })
-            .int(m.qtyInt)
-            .min(1, m.qtyMin)
-            .max(MAX_QTY, fmt(m.qtyMax, { max: MAX_QTY })),
+            .check(
+              z.refine((v) => Number.isInteger(v), m.qtyInt),
+              z.gte(1, m.qtyMin),
+              z.lte(MAX_QTY, fmt(m.qtyMax, { max: MAX_QTY }))
+            ),
         })
       )
-      .min(1, m.itemsMin),
-    note: z.string().trim().max(300, m.noteMax).optional(),
+      .check(z.minLength(1, m.itemsMin)),
+    note: z.optional(z.string().check(z.trim(), z.maxLength(300, m.noteMax))),
   });
 }
 

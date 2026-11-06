@@ -17,7 +17,6 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     <Link
       href={localePath(target, path)}
       hrefLang={target}
-      lang={target}
       aria-label={dict.nav.switchLanguage}
       className={cn("grid h-10 min-w-10 place-items-center rounded-full px-2 text-sm font-bold tracking-wide transition-colors", className)}
     >

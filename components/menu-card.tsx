@@ -10,7 +10,16 @@ import { getCategoryName, type MenuItem } from "@/lib/data";
 import { localePath } from "@/lib/i18n";
 import { formatPrice } from "@/lib/utils";
 
-export function MenuCard({ item, headingLevel = "h3" }: { item: MenuItem; headingLevel?: "h2" | "h3" }) {
+export function MenuCard({
+  item,
+  headingLevel = "h3",
+  sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px",
+}: {
+  item: MenuItem;
+  headingLevel?: "h2" | "h3";
+  /** Độ rộng ảnh khi hiển thị, để Next.js gửi đúng cỡ ảnh (lưới ở trang chi tiết khác kệ menu ở trang chủ) */
+  sizes?: string;
+}) {
   const Heading = headingLevel;
   const { locale } = useI18n();
   const href = localePath(locale, `/menu/${item.slug}`);
@@ -21,7 +30,7 @@ export function MenuCard({ item, headingLevel = "h3" }: { item: MenuItem; headin
           src={`/images/${item.image}`}
           alt={item.name}
           fill
-          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 270px"
+          sizes={sizes}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </Link>

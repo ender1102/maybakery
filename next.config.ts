@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Thêm cỡ 448/540 để ảnh bánh ở hero và thẻ menu trên điện thoại không phải tải bản 640/750
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 448, 540],
   },
 };
 

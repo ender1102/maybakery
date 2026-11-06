@@ -34,7 +34,7 @@ export const en: Dictionary = {
     menuTitle: "Navigation menu",
     menuDesc: "Main sections of the page",
     homeAria: "Tiệm Bánh Mây - Home",
-    switchLanguage: "Switch to Vietnamese",
+    switchLanguage: "VI, switch to Vietnamese",
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
   },
