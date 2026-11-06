@@ -7,7 +7,7 @@ export const en: Dictionary = {
     description:
       "Tiệm Bánh Mây: cakes, bread, pastries and drinks baked fresh every morning in District 1, Ho Chi Minh City. Fresh ingredients, less sugar, easy birthday cake orders.",
     keywords: ["bakery", "birthday cake", "banh mi", "croissant", "District 1 bakery", "Ho Chi Minh City bakery", "Tiệm Bánh Mây"],
-    ogAlt: "The counter at Tiệm Bánh Mây",
+    ogAlt: "Tiệm Bánh Mây: a strawberry cake among blue sky and white clouds",
     productDescription: "{desc} Fresh {category} every day at {site}, {district}. Order 1 day ahead.",
   },
   common: {

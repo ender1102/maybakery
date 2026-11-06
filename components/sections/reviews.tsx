@@ -5,7 +5,7 @@ import { fmt, getDictionary, type Locale } from "@/lib/i18n";
 export function Reviews({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).reviews;
   return (
-    <section id="danh-gia" aria-labelledby="reviews-heading" className="bg-accent py-18 md:py-24">
+    <section id="danh-gia" aria-labelledby="reviews-heading" className="bg-accent py-18 md:py-24 dark:bg-background">
       <div className="container-page">
         <div data-reveal className="mb-10 text-center">
           <p className="eyebrow mb-2.5">{t.eyebrow}</p>

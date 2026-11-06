@@ -132,7 +132,7 @@ Sitemap, canonical và ảnh chia sẻ (Open Graph) cần biết địa chỉ th
 2. Nếu không có, dùng tên miền Vercel tự cấp (ví dụ `https://tiem-banh-may.vercel.app`).
 3. Khi chạy trên máy, dùng `http://localhost:5000`.
 
-Vì vậy **lần deploy đầu không cần làm gì**. Khi gắn tên miền riêng, hãy đặt biến này:
+Vì vậy **lần deploy đầu không cần làm gì**. Danh sách biến có thể đặt nằm trong file `.env.example` (muốn thử trên máy thì sao chép thành `.env.local`). Khi gắn tên miền riêng, hãy đặt biến này:
 
 1. Vercel → project → **Settings → Environment Variables**.
 2. **Key**: `NEXT_PUBLIC_SITE_URL`, **Value**: `https://tiembanhmay.vn` (tên miền của bạn, không có dấu `/` ở cuối), chọn môi trường **Production**.

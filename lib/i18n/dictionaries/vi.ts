@@ -7,7 +7,7 @@ export const vi = {
     description:
       "Tiệm Bánh Mây: bánh kem, bánh mì, bánh ngọt và đồ uống nướng mới mỗi sáng tại Quận 1, TP. Hồ Chí Minh. Nguyên liệu tươi, ít ngọt, đặt bánh sinh nhật dễ dàng.",
     keywords: ["tiệm bánh", "bánh kem sinh nhật", "bánh mì", "croissant", "bánh ngọt Quận 1", "đặt bánh online", "Tiệm Bánh Mây"],
-    ogAlt: "Quầy bánh của Tiệm Bánh Mây",
+    ogAlt: "Tiệm Bánh Mây: bánh kem dâu giữa trời xanh và mây trắng",
     productDescription: "{desc} {category} tươi mỗi ngày tại {site}, {district}. Đặt trước 1 ngày.",
   },
   common: {

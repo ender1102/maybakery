@@ -30,6 +30,6 @@ export const site = {
     { time: "7:00 – 22:00", days: ["Saturday", "Sunday"], opens: "07:00", closes: "22:00" },
   ],
   mapEmbed: "https://maps.google.com/maps?q=Nguyen%20Hue%20Quan%201%20Ho%20Chi%20Minh&z=16&output=embed",
-  ogImage: "/images/hero.jpg",
+  ogImage: "/images/og.jpg",
   foundingYear: 2019,
 };
